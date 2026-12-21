@@ -199,6 +199,9 @@
     <value>Windows n’est pas passé à « {0} ».</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows n’a pas modifié le réglage du boost du processeur.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>Mode GPU</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ Une mauvaise valeur peut empêcher l'ordinateur de démarrer ou le couper de son
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Le mode de gestion de l’alimentation Windows utilisé.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>Boost du processeur</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Permet au processeur de dépasser sa fréquence de base. Désactivez-le pour un portable plus frais et plus silencieux. S’applique au mode de gestion de l’alimentation actuel.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Paramètres</value>

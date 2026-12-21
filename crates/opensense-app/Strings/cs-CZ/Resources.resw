@@ -199,6 +199,9 @@
     <value>Windows nepřepnul na schéma „{0}“.</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Systém Windows nezměnil nastavení zrychlení procesoru.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>Režim GPU</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ Chybná hodnota může zabránit spuštění notebooku nebo ho odříznout od kl
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Používané schéma napájení systému Windows.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>Zrychlení procesoru</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Umožňuje procesoru běžet nad základní frekvencí. Vypněte pro chladnější a tišší notebook. Platí pro aktuální schéma napájení.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Nastavení</value>

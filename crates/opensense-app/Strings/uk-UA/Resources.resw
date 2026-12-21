@@ -199,6 +199,9 @@
     <value>Windows не перейшла на схему «{0}».</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows не змінила налаштування прискорення процесора.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>Режим ГП</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Схема живлення Windows, яка використовується.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>Прискорення процесора</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Дає процесору змогу працювати вище базової частоти. Вимкніть, щоб ноутбук був холоднішим і тихішим. Застосовується до поточної схеми живлення.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Настройки</value>

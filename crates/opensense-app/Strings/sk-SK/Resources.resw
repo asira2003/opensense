@@ -199,6 +199,9 @@
     <value>Windows neprepol na plán „{0}“.</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Systém Windows nezmenil nastavenie zrýchlenia procesora.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>Režim GPU</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ Nesprávna hodnota môže zabrániť spusteniu notebooku alebo ho odrezať od kl
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Používaný plán napájania systému Windows.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>Zrýchlenie procesora</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Umožňuje procesoru bežať nad základnou frekvenciou. Vypnite pre chladnejší a tichší notebook. Platí pre aktuálnu schému napájania.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Nastavenia</value>

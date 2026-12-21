@@ -199,6 +199,9 @@
     <value>Windows non è passato a "{0}".</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows non ha modificato l'impostazione del boost della CPU.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>Modalità GPU</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ Un valore errato può impedire l'avvio del portatile o isolarlo da tastiera, uni
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>La combinazione per il risparmio di energia di Windows in uso.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>Boost della CPU</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Consente al processore di superare la sua velocità base. Disattivalo per un portatile più fresco e silenzioso. Si applica alla combinazione per il risparmio di energia attuale.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Impostazioni</value>

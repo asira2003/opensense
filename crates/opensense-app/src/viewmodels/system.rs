@@ -1,7 +1,7 @@
-//! Keyboard and display switches, power plans and the GPU (MUX) switch.
+//! Keyboard and display switches, power plans, CPU boost and the GPU (MUX) switch.
 
 use opensense_contract::hardware::GpuMode;
-use opensense_core::hardware::windows_settings::{PowerPlan, power_plans, sticky_keys};
+use opensense_core::hardware::windows_settings::{PowerPlan, cpu_boost, power_plans, sticky_keys};
 
 use crate::session::Session;
 
@@ -19,6 +19,9 @@ pub struct SystemViewModel {
     pub power_plans_available: bool,
     pub power_plans: Vec<PowerPlan>,
     pub selected_power_plan: Option<usize>,
+    /// Windows has the active power plan's processor boost setting.
+    pub cpu_boost_available: bool,
+    pub cpu_boost: bool,
     pub gpu_switch_available: bool,
     /// The BIOS lists automatic selection as a third mode.
     pub gpu_automatic_available: bool,
@@ -60,6 +63,7 @@ impl SystemViewModel {
             let active = power_plans::active();
             self.selected_power_plan = self.power_plans.iter().position(|plan| Some(plan.id) == active);
         }
+        self.refresh_cpu_boost();
 
         self.gpu_switch_available = caps.gpu_mode_switch;
         self.gpu_automatic_available = caps.gpu_mode_automatic;
@@ -78,10 +82,26 @@ impl SystemViewModel {
         };
         self.selected_power_plan = index;
         if Some(plan.id) == power_plans::active() || power_plans::set_active(plan.id) {
+            // Each plan has its own boost setting.
+            self.refresh_cpu_boost();
             Ok(())
         } else {
             Err(plan.name.clone())
         }
+    }
+
+    /// Reads the active power plan's boost setting again.
+    pub fn refresh_cpu_boost(&mut self) {
+        let state = cpu_boost::is_enabled();
+        self.cpu_boost_available = state.is_some();
+        self.cpu_boost = state.unwrap_or(true);
+    }
+
+    /// Turns the processor's boost on or off in the active power plan; false when Windows refused it.
+    pub fn set_cpu_boost(&mut self, on: bool) -> bool {
+        let done = cpu_boost::set_enabled(on);
+        self.refresh_cpu_boost();
+        done
     }
 
     /// A per-user Windows setting, so the app sets it itself (the service runs as SYSTEM).

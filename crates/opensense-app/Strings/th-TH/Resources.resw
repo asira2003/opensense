@@ -199,6 +199,9 @@
     <value>Windows ไม่ได้สลับไปใช้ "{0}"</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows ไม่ได้เปลี่ยนการตั้งค่าบูสต์ CPU</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>โหมด GPU</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>แผนการใช้พลังงานของ Windows ที่ใช้อยู่</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>บูสต์ CPU</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>ให้โปรเซสเซอร์ทำงานเร็วกว่าความเร็วพื้นฐาน ปิดเพื่อให้แล็ปท็อปเย็นและเงียบขึ้น ใช้กับแผนการใช้พลังงานปัจจุบัน</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>การตั้งค่า</value>

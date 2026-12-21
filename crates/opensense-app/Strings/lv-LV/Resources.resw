@@ -199,6 +199,9 @@
     <value>Windows nepārslēdzās uz plānu “{0}”.</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows nemainīja procesora paātrināšanas iestatījumu.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>GPU režīms</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ Nepareiza vērtība var neļaut klēpjdatoram startēt vai atvienot to no tastat
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Izmantotais Windows enerģijas plāns.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>Procesora paātrināšana</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Ļauj procesoram darboties ātrāk par tā bāzes frekvenci. Izslēdziet, lai klēpjdators būtu vēsāks un klusāks. Attiecas uz pašreizējo enerģijas plānu.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Iestatījumi</value>

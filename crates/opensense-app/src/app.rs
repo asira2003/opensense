@@ -243,6 +243,7 @@ pub enum SystemMsg {
     LcdOverdrive(bool),
     StickyKeys(bool),
     PowerPlan(Option<usize>),
+    CpuBoost(bool),
     GpuMode(Option<usize>),
     RestartNow,
     ChargeLimit(bool),
@@ -858,6 +859,16 @@ impl Model {
                     self.show_notice(
                         l10n::get("Notice_PowerPlan_Title"),
                         l10n::format("Notice_PowerPlanFailed", &[&name]),
+                        Severity::Warning,
+                        false,
+                    );
+                }
+            }
+            SystemMsg::CpuBoost(on) if on != self.system.cpu_boost => {
+                if !self.system.set_cpu_boost(on) {
+                    self.show_notice(
+                        l10n::get("System_CpuBoost/Header"),
+                        l10n::get("Notice_CpuBoostFailed"),
                         Severity::Warning,
                         false,
                     );
