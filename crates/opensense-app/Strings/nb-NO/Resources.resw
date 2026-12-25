@@ -199,6 +199,9 @@
     <value>Windows byttet ikke til «{0}».</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows endret ikke innstillingen for CPU-boost.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>GPU-modus</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ En feil verdi kan hindre den bærbare PC-en i å starte eller kutte den av fra t
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Strømstyringsplanen i Windows som er i bruk.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>CPU-boost</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Lar prosessoren kjøre over grunnhastigheten sin. Slå av for en kjøligere og roligere bærbar PC. Gjelder for gjeldende strømplan.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Innstillinger</value>

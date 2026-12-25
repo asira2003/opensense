@@ -199,6 +199,9 @@
     <value>لم يتحول Windows إلى "{0}".</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>لم يغيّر Windows إعداد تعزيز المعالج.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>وضع GPU</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>خطة طاقة Windows المستخدمة.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>تعزيز المعالج</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>يسمح للمعالج بالعمل بسرعة أعلى من سرعته الأساسية. أوقفه ليصبح الحاسوب أبرد وأهدأ. يُطبَّق على خطة الطاقة الحالية.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>الإعدادات</value>

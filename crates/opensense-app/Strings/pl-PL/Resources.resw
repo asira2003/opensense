@@ -199,6 +199,9 @@
     <value>System Windows nie przełączył się na plan „{0}”.</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>System Windows nie zmienił ustawienia zwiększania taktowania CPU.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>Tryb GPU</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ Błędna wartość może uniemożliwić uruchomienie laptopa albo odciąć go od
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Używany plan zasilania systemu Windows.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>Zwiększanie taktowania CPU</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Pozwala procesorowi pracować powyżej jego bazowej częstotliwości. Wyłącz, aby laptop był chłodniejszy i cichszy. Dotyczy bieżącego planu zasilania.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Ustawienia</value>

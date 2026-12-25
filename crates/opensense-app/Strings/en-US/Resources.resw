@@ -199,6 +199,10 @@
     <value>Windows did not switch to "{0}".</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows did not change the CPU boost setting.</value>
+    <comment>Banner text: Windows refused to turn the processor's boost on or off.</comment>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>GPU mode</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1582,13 @@ A wrong value can stop the laptop from starting or cut it off from its keyboard,
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>The Windows power plan in use.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>CPU boost</value>
+    <comment>Switch for the processor's boost (Intel Turbo Boost, AMD Precision Boost).</comment>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Lets the processor run above its base speed. Turn off for a cooler, quieter laptop. Applies to the current power plan.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Settings</value>

@@ -199,6 +199,9 @@
     <value>Τα Windows δεν άλλαξαν σε «{0}».</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Τα Windows δεν άλλαξαν τη ρύθμιση ενίσχυσης CPU.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>Λειτουργία GPU</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Το σχέδιο παροχής ενέργειας των Windows που χρησιμοποιείται.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>Ενίσχυση CPU</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Επιτρέπει στον επεξεργαστή να λειτουργεί πάνω από τη βασική του ταχύτητα. Απενεργοποιήστε τη για πιο δροσερό και αθόρυβο φορητό. Ισχύει για το τρέχον σχέδιο παροχής ενέργειας.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Ρυθμίσεις</value>

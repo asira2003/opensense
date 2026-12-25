@@ -199,6 +199,9 @@
     <value>Windows "{0}" पर स्विच नहीं हुआ।</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows ने CPU बूस्ट सेटिंग नहीं बदली।</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>GPU मोड</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>उपयोग में Windows पावर योजना।</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>CPU बूस्ट</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>प्रोसेसर को उसकी बेस स्पीड से ऊपर चलने देता है। लैपटॉप को ठंडा और शांत रखने के लिए इसे बंद करें। मौजूदा पावर प्लान पर लागू होता है।</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>सेटिंग्स</value>

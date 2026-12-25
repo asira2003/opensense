@@ -199,6 +199,9 @@
     <value>Windows nu a comutat la „{0}”.</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows nu a modificat setarea de accelerare CPU.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>Mod GPU</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ O valoare greșită poate împiedica pornirea laptopului sau îl poate izola de 
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Schema de alimentare Windows utilizată.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>Accelerare CPU</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Permite procesorului să ruleze peste viteza sa de bază. Dezactivați pentru un laptop mai rece și mai silențios. Se aplică planului de alimentare curent.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Setări</value>

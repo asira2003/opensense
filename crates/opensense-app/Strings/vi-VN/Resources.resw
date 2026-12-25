@@ -199,6 +199,9 @@
     <value>Windows đã không chuyển sang "{0}".</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows không thay đổi cài đặt tăng tốc CPU.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>Chế độ GPU</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ Giá trị sai có thể khiến máy không khởi động được hoặc mấ
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Kế hoạch nguồn điện của Windows đang được sử dụng.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>Tăng tốc CPU</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Cho phép bộ xử lý chạy nhanh hơn tốc độ cơ bản. Tắt để máy mát và êm hơn. Áp dụng cho gói năng lượng hiện tại.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Cài đặt</value>

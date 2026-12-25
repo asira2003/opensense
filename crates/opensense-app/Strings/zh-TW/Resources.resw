@@ -199,6 +199,9 @@
     <value>Windows 未切換到「{0}」。</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows 未變更 CPU 加速設定。</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>GPU 模式</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>目前使用的 Windows 電源計劃。</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>CPU 加速</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>讓處理器以高於基礎時脈的速度執行。關閉後筆電會更涼爽、更安靜。套用至目前的電源計劃。</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>設定</value>

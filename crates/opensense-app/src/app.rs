@@ -243,6 +243,7 @@ pub enum SystemMsg {
     LcdOverdrive(bool),
     StickyKeys(bool),
     PowerPlan(Option<usize>),
+    CpuBoost(bool),
     GpuMode(Option<usize>),
     RestartNow,
     ChargeLimit(bool),
@@ -586,6 +587,11 @@ impl Model {
         self.monitor
             .apply(telemetry, self.session.capabilities().fixed_fan_speeds);
         self.fans.on_telemetry(&self.session);
+        // CPU boost is a Windows setting anything can change (powercfg, Windows Settings, other tools): keep the
+        // switch showing what Windows has while it is on screen.
+        if self.window_visible && self.shell.page == Page::System {
+            self.system.refresh_cpu_boost();
+        }
     }
 
     fn select_initial_page(&mut self) {
@@ -633,6 +639,9 @@ impl Model {
         let target = self.resolve_page(page);
         // A change the keyboard preview had yet to show when it went.
         self.lighting.show_zones();
+        if target == Page::System {
+            self.system.refresh_cpu_boost();
+        }
         if target == self.shell.page {
             return;
         }
@@ -858,6 +867,16 @@ impl Model {
                     self.show_notice(
                         l10n::get("Notice_PowerPlan_Title"),
                         l10n::format("Notice_PowerPlanFailed", &[&name]),
+                        Severity::Warning,
+                        false,
+                    );
+                }
+            }
+            SystemMsg::CpuBoost(on) if on != self.system.cpu_boost => {
+                if !self.system.set_cpu_boost(on) {
+                    self.show_notice(
+                        l10n::get("System_CpuBoost/Header"),
+                        l10n::get("Notice_CpuBoostFailed"),
                         Severity::Warning,
                         false,
                     );
@@ -1153,6 +1172,9 @@ impl Model {
             Msg::WindowWidth(width) => self.window_width = width,
             Msg::WindowVisibility(visible) => {
                 self.window_visible = visible;
+                if visible && self.shell.page == Page::System {
+                    self.system.refresh_cpu_boost();
+                }
                 if !visible {
                     self.cancel_shortcut_recording();
                 }

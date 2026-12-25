@@ -199,6 +199,9 @@
     <value>Windows が「{0}」に切り替わりませんでした。</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows が CPU ブーストの設定を変更しませんでした。</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>GPU モード</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>使用中の Windows の電源プランです。</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>CPU ブースト</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>プロセッサが基本クロックを超えて動作できるようにします。オフにすると、ノート PC の温度と騒音が下がります。現在の電源プランに適用されます。</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>設定</value>

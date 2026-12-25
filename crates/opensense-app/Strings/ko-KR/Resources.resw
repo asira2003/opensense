@@ -199,6 +199,9 @@
     <value>Windows가 '{0}'(으)로 전환되지 않았습니다.</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows에서 CPU 부스트 설정을 변경하지 않았습니다.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>GPU 모드</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>사용 중인 Windows 전원 관리 계획입니다.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>CPU 부스트</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>프로세서가 기본 속도보다 빠르게 작동하도록 합니다. 끄면 노트북이 더 시원하고 조용해집니다. 현재 전원 관리 옵션에 적용됩니다.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>설정</value>

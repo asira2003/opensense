@@ -199,6 +199,9 @@
     <value>Windows "{0}" planına geçmedi.</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows CPU hızlandırma ayarını değiştirmedi.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>GPU modu</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ Yanlış bir değer dizüstü bilgisayarın açılmasını engelleyebilir veya k
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Kullanılan Windows güç planı.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>CPU hızlandırma</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>İşlemcinin temel hızının üzerinde çalışmasına izin verir. Daha serin ve sessiz bir dizüstü için kapatın. Geçerli güç planına uygulanır.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Ayarlar</value>

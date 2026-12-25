@@ -1,5 +1,5 @@
 //! The System page: keyboard and display switches, the GPU mode and clocks, the battery, what shows at power-on, the
-//! Windows power plan and the BIOS's own settings, each section only where the laptop has it.
+//! Windows power plan, CPU boost and the BIOS's own settings, each section only where the laptop has it.
 
 use windows_reactor::*;
 
@@ -433,18 +433,31 @@ fn startup(model: &Model, theme: Theme, width: f64, cx: &mut ViewContext<MainWin
 
 fn power(model: &Model, theme: Theme, width: f64, cx: &mut ViewContext<MainWindow>, column: &mut Vec<View>) {
     let vm = &model.system;
-    if !vm.power_plans_available {
+    if !vm.power_plans_available && !vm.cpu_boost_available {
         return;
     }
     column.push(header("System_Power/Text"));
-    let combo = ComboBox::new()
-        .items_source(vm.power_plans.iter().map(|plan| plan.name.clone()).collect::<Vec<_>>())
-        .selected_index(vm.selected_power_plan)
-        .min_width(220.0)
-        .on_selection_changed(crate::app::sync_callback(cx, |index: Option<usize>| {
-            Msg::System(SystemMsg::PowerPlan(index))
-        }));
-    column.push(card("\u{E945}", "System_PowerPlan").content(combo).view(theme, width));
+    if vm.power_plans_available {
+        let combo = ComboBox::new()
+            .items_source(vm.power_plans.iter().map(|plan| plan.name.clone()).collect::<Vec<_>>())
+            .selected_index(vm.selected_power_plan)
+            .min_width(220.0)
+            .on_selection_changed(crate::app::sync_callback(cx, |index: Option<usize>| {
+                Msg::System(SystemMsg::PowerPlan(index))
+            }));
+        column.push(card("\u{E945}", "System_PowerPlan").content(combo).view(theme, width));
+    }
+    if vm.cpu_boost_available {
+        let toggled = crate::app::sync_callback(cx, |on: bool| Msg::System(SystemMsg::CpuBoost(on)));
+        column.push(switch_card(
+            "\u{E950}",
+            "System_CpuBoost",
+            vm.cpu_boost,
+            theme,
+            width,
+            toggled,
+        ));
+    }
 }
 
 /// The BIOS's own settings, once the user allows them in Settings; read from the BIOS each time this opens.

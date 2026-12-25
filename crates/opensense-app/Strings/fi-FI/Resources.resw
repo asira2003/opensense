@@ -199,6 +199,9 @@
     <value>Windows ei vaihtanut suunnitelmaan ”{0}”.</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows ei muuttanut suorittimen tehostuksen asetusta.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>GPU-tila</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ Väärä arvo voi estää kannettavan käynnistymisen tai katkaista sen yhteyden
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Käytössä oleva Windowsin virrankäyttösuunnitelma.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>Suorittimen tehostus</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Antaa suorittimen toimia perusnopeuttaan nopeammin. Poista käytöstä, niin kannettava on viileämpi ja hiljaisempi. Koskee nykyistä virrankäyttösuunnitelmaa.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Asetukset</value>

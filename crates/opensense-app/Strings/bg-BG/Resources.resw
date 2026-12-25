@@ -199,6 +199,9 @@
     <value>Windows не превключи към „{0}“.</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows не промени настройката за ускоряване на процесора.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>Режим на ГП</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Използваният план за захранване на Windows.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>Ускоряване на процесора</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Позволява на процесора да работи над базовата си честота. Изключете го за по-хладен и по-тих лаптоп. Важи за текущия план за захранване.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Настройки</value>

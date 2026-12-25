@@ -199,6 +199,9 @@
     <value>Windows hat nicht zu „{0}“ gewechselt.</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows hat die CPU-Boost-Einstellung nicht geändert.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>GPU-Modus</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ Ein falscher Wert kann den Start des Laptops verhindern oder ihn von Tastatur, L
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Der aktive Windows-Energiesparplan.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>CPU-Boost</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Lässt den Prozessor schneller als seinen Basistakt laufen. Ausschalten für einen kühleren, leiseren Laptop. Gilt für den aktuellen Energiesparplan.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Einstellungen</value>

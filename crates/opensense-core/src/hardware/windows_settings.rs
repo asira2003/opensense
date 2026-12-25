@@ -159,6 +159,130 @@ pub mod power_plans {
     }
 }
 
+/// The processor's boost (Turbo Boost / Precision Boost) in the active power plan: Windows' "Processor performance
+/// boost mode", on AC and on battery alike. Off keeps the processor at its base clock: cooler and quieter, but slower.
+pub mod cpu_boost {
+    use std::collections::HashMap;
+    use std::sync::Mutex;
+
+    use windows::Win32::Foundation::WIN32_ERROR;
+    use windows::Win32::System::Power::{
+        PowerReadACValueIndex, PowerReadDCValueIndex, PowerWriteACValueIndex, PowerWriteDCValueIndex,
+    };
+
+    use super::*;
+
+    /// GUID_PROCESSOR_SETTINGS_SUBGROUP.
+    const SUBGROUP: GUID = GUID::from_u128(0x54533251_82be_4824_96c1_47b60b740d00);
+    /// GUID_PROCESSOR_PERF_BOOST_MODE.
+    const BOOST_MODE: GUID = GUID::from_u128(0xbe337238_0d82_4146_a960_4f3749d470c7);
+    /// "Disabled".
+    const DISABLED: u32 = 0;
+    /// "Aggressive", Windows' own default: what turning boost on uses when the plan's earlier value is not known.
+    const AGGRESSIVE: u32 = 2;
+
+    /// The (AC, DC) boost modes plans had before OpenSense turned boost off, to give them back when it is turned on.
+    static BEFORE_OFF: Mutex<Option<HashMap<u128, (u32, u32)>>> = Mutex::new(None);
+
+    fn ok(result: WIN32_ERROR) -> bool {
+        result == ERROR_SUCCESS
+    }
+
+    /// The battery-power (DC) functions are declared as returning a plain DWORD.
+    fn ok_dc(result: u32) -> bool {
+        result == ERROR_SUCCESS.0
+    }
+
+    fn read(scheme: &GUID) -> Option<(u32, u32)> {
+        let (mut ac, mut dc) = (0u32, 0u32);
+        // SAFETY: pointers to local GUIDs and integers.
+        let read = unsafe {
+            ok(PowerReadACValueIndex(
+                None,
+                Some(scheme),
+                Some(&SUBGROUP),
+                Some(&BOOST_MODE),
+                &mut ac,
+            )) && ok_dc(PowerReadDCValueIndex(
+                None,
+                Some(scheme),
+                Some(&SUBGROUP),
+                Some(&BOOST_MODE),
+                &mut dc,
+            ))
+        };
+        read.then_some((ac, dc))
+    }
+
+    fn write(scheme: &GUID, (ac, dc): (u32, u32)) -> bool {
+        // SAFETY: pointers to local GUIDs.
+        unsafe {
+            ok(PowerWriteACValueIndex(
+                None,
+                scheme,
+                Some(&SUBGROUP),
+                Some(&BOOST_MODE),
+                ac,
+            )) && ok_dc(PowerWriteDCValueIndex(
+                None,
+                scheme,
+                Some(&SUBGROUP),
+                Some(&BOOST_MODE),
+                dc,
+            ))
+        }
+    }
+
+    /// Whether the active plan lets the processor boost; None when Windows has no such setting to read.
+    pub fn is_enabled() -> Option<bool> {
+        let scheme = power_plans::to_windows(power_plans::active()?);
+        read(&scheme).map(|(ac, dc)| ac != DISABLED || dc != DISABLED)
+    }
+
+    /// Turns boost on or off in the active plan; false when Windows refused (the plan is then left as it was).
+    pub fn set_enabled(enabled: bool) -> bool {
+        let Some(active) = power_plans::active() else {
+            return false;
+        };
+        let scheme = power_plans::to_windows(active);
+        let Some(current) = read(&scheme) else {
+            return false;
+        };
+        let mut before_off = BEFORE_OFF.lock().unwrap_or_else(|p| p.into_inner());
+        let remembered = before_off.get_or_insert_with(HashMap::new);
+        let wanted = if enabled {
+            match current {
+                (DISABLED, DISABLED) => remembered.get(&active.0).copied().unwrap_or((AGGRESSIVE, AGGRESSIVE)),
+                // Off on one power source only: turn that one on too.
+                (DISABLED, dc) => (dc, dc),
+                (ac, DISABLED) => (ac, ac),
+                on => on,
+            }
+        } else {
+            (DISABLED, DISABLED)
+        };
+        if wanted == current {
+            return true;
+        }
+        if !write(&scheme, wanted) {
+            write(&scheme, current);
+            return false;
+        }
+        // Settings of the active plan take effect when the plan is made active again.
+        // SAFETY: a pointer to a local GUID.
+        if !ok(unsafe { PowerSetActiveScheme(None, Some(&scheme)) }) {
+            write(&scheme, current);
+            return false;
+        }
+        if enabled {
+            remembered.remove(&active.0);
+        } else {
+            remembered.insert(active.0, current);
+        }
+        true
+    }
+}
+
 /// Restarts Windows (after a GPU mode switch).
 pub fn restart_now() -> bool {
     // SAFETY: the token is the process's own and is closed below; the privilege struct is one entry long.

@@ -199,6 +199,9 @@
     <value>Windows is niet overgeschakeld naar '{0}'.</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows heeft de CPU-boostinstelling niet gewijzigd.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>GPU-modus</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ Een verkeerde waarde kan verhinderen dat de laptop opstart of hem afsnijden van 
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Het Windows-energiebeheerschema dat wordt gebruikt.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>CPU-boost</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Laat de processor sneller draaien dan zijn basissnelheid. Zet uit voor een koelere, stillere laptop. Geldt voor het huidige energiebeheerschema.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Instellingen</value>

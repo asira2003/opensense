@@ -199,6 +199,9 @@
     <value>El Windows no ha canviat a «{0}».</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows no ha canviat la configuració d'acceleració de la CPU.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>Mode de la GPU</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ Un valor incorrecte pot impedir que el portàtil arrenqui o deixar-lo sense tecl
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>El pla d'energia del Windows en ús.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>Acceleració de la CPU</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Permet que el processador funcioni per sobre de la seva velocitat base. Desactiveu-la per tenir un portàtil més fresc i silenciós. S'aplica al pla d'energia actual.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Configuració</value>

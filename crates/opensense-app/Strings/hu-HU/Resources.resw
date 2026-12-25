@@ -199,6 +199,9 @@
     <value>A Windows nem váltott a(z) „{0}” sémára.</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>A Windows nem módosította a processzor-gyorsítás beállítását.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>GPU-mód</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ A helytelen érték megakadályozhatja a laptop indulását, vagy elvághatja a 
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>A használatban lévő Windows energiagazdálkodási séma.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>Processzor-gyorsítás</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Lehetővé teszi, hogy a processzor az alapórajele fölött fusson. Kapcsolja ki a hűvösebb, csendesebb laptopért. Az aktuális energiasémára vonatkozik.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Beállítások</value>

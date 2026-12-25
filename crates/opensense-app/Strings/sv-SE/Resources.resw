@@ -199,6 +199,9 @@
     <value>Windows bytte inte till ”{0}”.</value>
     <comment>{0} = a Windows power plan name. Use your language's quotation marks.</comment>
   </data>
+  <data name="Notice_CpuBoostFailed" xml:space="preserve">
+    <value>Windows ändrade inte inställningen för CPU-boost.</value>
+  </data>
   <data name="Notice_GpuMode_Title" xml:space="preserve">
     <value>GPU-läge</value>
     <comment>Banner title.</comment>
@@ -1578,6 +1581,12 @@ Ett felaktigt värde kan hindra datorn från att starta eller skära av den frå
   </data>
   <data name="System_PowerPlan.Description" xml:space="preserve">
     <value>Det Windows-energischema som används.</value>
+  </data>
+  <data name="System_CpuBoost.Header" xml:space="preserve">
+    <value>CPU-boost</value>
+  </data>
+  <data name="System_CpuBoost.Description" xml:space="preserve">
+    <value>Låter processorn gå över sin bashastighet. Stäng av för en svalare och tystare bärbar dator. Gäller det aktuella energischemat.</value>
   </data>
   <data name="Settings_Title.Text" xml:space="preserve">
     <value>Inställningar</value>
